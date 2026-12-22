@@ -1,5 +1,5 @@
 # Implementation report, Magnifico 2.0
-22 December 2026. Branch `claude/magnifico-2-0`. Ready to publish. The live site is unchanged until the merge to `main`.
+22 December 2026. Branch `claude/magnifico-2-0`. Published to `main` on 22 December 2026.
 
 ## What was improved
 - New positioning: "Engineering intelligence. Project certainty."
@@ -32,7 +32,7 @@
 None for the website. Playwright is used for tests, Blender and Pillow only to make new pictures.
 
 ## Main film
-Not ready yet. The frames are being rendered. Until the file exists, the home page shows the still picture and works normally.
+`assets/video/hero-engineering`: 12 seconds, 1920 × 1080, 24 frames a second, no sound. MP4 6.2 MB, WebM 4.7 MB. Rendered at 1280 × 720 and enlarged. Platform, fabrication hall, bridge, digital model, then the platform again. It is not loaded on phones, with data saver or with reduced motion.
 
 ## Tests
 Last full run: 38 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
@@ -45,7 +45,7 @@ Last full run: 38 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
 | Enquiry form: empty, wrong and correct entries | Pass, with a **simulated** answer from the form service |
 | Menus by mouse and keyboard, focus always visible | Pass |
 | Dashboard numbers agree with the text on the page | Pass |
-| Reduced motion | Pass |
+| Film plays and can be paused; still picture with reduced motion | Pass |
 
 **Not tested:** a real enquiry through Formspree, Safari and Firefox, real phones, a screen reader, and Lighthouse scores on the live server. WCAG 2.2 AA was the target; no outside audit was done.
 
@@ -56,13 +56,12 @@ Last full run: 38 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
 - The pictures are computer-generated and the footer says so
 
 ## Decisions for the owner
-1. Merge to `main` to publish.
-2. Send one real enquiry after publishing and confirm that it arrives.
-3. Check that info@magnificoconsultancy.com receives mail. The site shows this address.
-4. Decide whether the founder's name and photograph appear on the About page. They do not today.
-5. Give the GoatCounter code if visitor numbers are wanted.
-6. Confirm the experience page: every line comes from the CV, without employer or client names.
-7. Ask a lawyer to read the privacy page and the terms.
+1. Send one real enquiry after publishing and confirm that it arrives.
+2. Check that info@magnificoconsultancy.com receives mail. The site shows this address.
+3. Decide whether the founder's name and photograph appear on the About page. They do not today.
+4. Give the GoatCounter code if visitor numbers are wanted.
+5. Confirm the experience page: every line comes from the CV, without employer or client names.
+6. Ask a lawyer to read the privacy page and the terms.
 
 ## Publish
 ```bash

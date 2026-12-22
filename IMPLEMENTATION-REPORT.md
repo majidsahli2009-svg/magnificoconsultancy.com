@@ -12,19 +12,19 @@
 - All pages come from one generator, so the menu and footer are written once
 
 ## Pages
-38 pages. All old addresses still work. `guides.html` now sends visitors to `insights.html`.
+41 pages. All old addresses still work. `guides.html` now sends visitors to `insights.html`.
 
 | Group | Files |
 |---|---|
 | Main | `index`, `about`, `services`, `industries`, `experience`, `technology`, `insights`, `contact` |
 | Services | `primavera-p6-planning-abu-dhabi`, `project-controls-consultancy-uae`, `construction-management-support-uae`, `delay-analysis-eot-claims-uae`, `tender-programme-preparation-uae`, `digital-project-intelligence`, `power-bi-project-controls-dashboards` |
 | Industries | `industry-` oil-gas, energy, infrastructure, buildings, fabrication, mep, fit-out |
-| Insights and tools | 4 guides, 4 articles, `videos`, `tools`, `eot-readiness-check`, `free-planning-templates-uae` |
+| Insights and tools | 4 guides, 7 articles, `videos`, `tools`, `eot-readiness-check`, `free-planning-templates-uae` |
 | Other | `privacy`, `terms`, `thank-you`, `404` |
 
 ## Files
 - **New:** `src/`, `assets/`, `README.md`, `AUDIT.md`, `ASSET-GUIDE.md`, `VIDEO-PROMPTS.md`, this report, `_config.yml`, `.gitignore`
-- **Moved:** the 12 story videos, to `assets/video/stories/`
+- **Moved:** the 12 story videos (two more added), to `assets/video/stories/`
 - **Removed from the branch:** `city.js`, `three.min.js`, `styles.css`, old `site.js`, `city.jpg`, `film.jpg`, `film.mp4`. They stay in branch `backup-before-2.0`
 - **Not touched:** `CNAME`, `robots.txt`, form address, analytics (there was none), documents for download
 
@@ -35,12 +35,12 @@ None for the website. Playwright is used for tests, Blender and Pillow only to m
 `assets/video/hero-engineering`: 12 seconds, 1920 × 1080, 24 frames a second, no sound. MP4 6.2 MB, WebM 4.7 MB. Rendered at 1280 × 720 and enlarged. Platform, fabrication hall, bridge, digital model, then the platform again. It is not loaded on phones, with data saver or with reduced motion.
 
 ## Tests
-Last full run: 38 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
+Last full run: 41 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
 
 | Test | Result |
 |---|---|
 | Page errors, missing files, sideways scroll | Pass |
-| 130 links inside the site | Pass |
+| 139 links inside the site | Pass |
 | Title, description, canonical, one main heading, sharing picture | Pass |
 | Enquiry form: empty, wrong and correct entries | Pass, with a **simulated** answer from the form service |
 | Menus by mouse and keyboard, focus always visible | Pass |

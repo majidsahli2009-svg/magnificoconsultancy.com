@@ -1,5 +1,5 @@
 # Audit of the website before version 2.0
-Checked on 22 December 2026, at commit `abd9852` (tag `backup-before-2.0`).
+Checked on 22 December 2026, at commit `abd9852` (branch `backup-before-2.0`).
 
 | # | Area | What was found | Decision |
 |---|---|---|---|

@@ -39,7 +39,7 @@ Needs Playwright. It checks links, errors, sideways scroll at six widths, metada
 ## Publish
 1. Work on a branch and build.
 2. Merge to `main`. GitHub Pages publishes it in one or two minutes.
-3. To go back to the old site, restore the tag `backup-before-2.0`.
+3. To go back to the old site, restore the branch `backup-before-2.0`.
 
 ## Change things
 - **Phone, email, form:** `src/config.mjs`.

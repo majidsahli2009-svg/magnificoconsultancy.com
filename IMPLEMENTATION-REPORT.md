@@ -1,5 +1,5 @@
 # Implementation report, Magnifico 2.0
-22 December 2026. Branch `claude/magnifico-2-0`. **Not published.** The live site is unchanged until the owner approves the merge to `main`.
+22 December 2026. Branch `claude/magnifico-2-0`. Ready to publish. The live site is unchanged until the merge to `main`.
 
 ## What was improved
 - New positioning: "Engineering intelligence. Project certainty."
@@ -56,7 +56,7 @@ Last full run: 38 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
 - The pictures are computer-generated and the footer says so
 
 ## Decisions for the owner
-1. Approve the merge to `main`.
+1. Merge to `main` to publish.
 2. Send one real enquiry after publishing and confirm that it arrives.
 3. Check that info@magnificoconsultancy.com receives mail. The site shows this address.
 4. Decide whether the founder's name and photograph appear on the About page. They do not today.

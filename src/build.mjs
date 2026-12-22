@@ -2,6 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import crypto from 'node:crypto';
 import C from './config.mjs'; import SV from './content/services.mjs'; import IN from './content/industries.mjs'; import AR from './content/articles.mjs';
 const SRC = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(SRC), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const FILM = fs.existsSync(path.join(ROOT, 'assets/video/hero-engineering.mp4'));   // no request for a missing film
 const v = f => f + '?v=' + crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const esc = s => String(s).replace(/&(?!\w+;|#)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const arr = '<svg class="arr" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -79,11 +80,11 @@ const tangle = (() => { let s = 0x2f; const r = () => (s = (s * 16807) % 2147483
 
 /* ---------- HOME ---------- */
 page({ file: 'index.html', img: 'offshore', js: 'dashboard.js', title: C.tagline, fullTitle: 'Project controls and planning consultancy, Abu Dhabi | Magnifico', desc: 'Project planning, project controls, delay analysis and Power BI reporting for construction, infrastructure and industrial projects in Abu Dhabi and the UAE.',
-body: `<section class="hero"><div class="bg">${pic('offshore', '', '100vw', { eager: 1 })}<video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/hero-engineering"></video></div>
+body: `<section class="hero"><div class="bg">${pic('offshore', '', '100vw', { eager: 1 })}<video id="hv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" ${FILM ? 'data-src="assets/video/hero-engineering"' : ''}></video></div>
 <div class="w"><p class="mono label up">Engineering | Project controls | Digital intelligence</p><h1><span><b>Engineering intelligence.</b></span><span><b>Project certainty.</b></span></h1>
 <div class="txt up b"><p>Magnifico Consultancy delivers integrated project controls, engineering advisory and digital intelligence solutions for complex construction, infrastructure and industrial projects.</p><p>We connect planning expertise, performance analytics and practical project insight to help organisations make informed decisions and maintain control throughout the project lifecycle.</p></div>
 <div class="acts up b">${btn('services.html', 'Explore our expertise')}${btn('contact.html?type=project', 'Discuss your project', 1)}</div>
-<div class="foot"><span class="mono">Computer-generated film</span><button class="vp" type="button" id="vp" aria-pressed="false" hidden><i></i><span class="t">Pause film</span></button></div></div></section>
+<div class="foot"><span class="mono">Computer-generated ${FILM ? 'film' : 'image'}</span><button class="vp" type="button" id="vp" aria-pressed="false" hidden><i></i><span class="t">Pause film</span></button></div></div></section>
 
 <section class="sec philo"><div class="w grid"><h2 class="rv" style="grid-column:1/-1"><span>Complexity is inevitable.</span><span>Uncertainty isn’t.</span></h2><div class="fig">${tangle}</div>
 <p class="lead rv half" style="grid-column:1/7">Complex projects demand more than conventional planning.</p><div class="rv half" style="grid-column:7/13"><p>They require structured execution strategies, reliable performance measurement, proactive risk identification and intelligence-driven decision-making.</p><p>Magnifico brings these elements together to support better project outcomes.</p></div></div></section>

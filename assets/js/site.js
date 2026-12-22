@@ -15,7 +15,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.ind').forEach(b => { const a = $$('a', b), o = x => a.forEach(y => y.classList.toggle('o', y === x)); a.forEach(x => { x.addEventListener('pointerenter', () => o(x)); x.addEventListener('focus', () => o(x)); }); });
 /* hero film: only after the page is ready, on wide screens, without data saver or reduced motion */
 const hv = $('#hv'), vp = $('#vp'), net = navigator.connection || {};
-if (hv && !still && !net.saveData && !/2g|3g/.test(net.effectiveType || '') && innerWidth > 760) { const go = () => { const b = hv.dataset.src; hv.innerHTML = `<source src="${b}.webm" type="video/webm"><source src="${b}.mp4" type="video/mp4">`; hv.load(); hv.addEventListener('playing', () => { hv.classList.add('on'); vp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
+if (hv && hv.dataset.src && !still && !net.saveData && !/2g|3g/.test(net.effectiveType || '') && innerWidth > 760) { const go = () => { const b = hv.dataset.src; hv.innerHTML = `<source src="${b}.webm" type="video/webm"><source src="${b}.mp4" type="video/mp4">`; hv.load(); hv.addEventListener('playing', () => { hv.classList.add('on'); vp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
   if (d.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
   let user = false; vp.addEventListener('click', () => { user = !hv.paused; user ? hv.pause() : hv.play(); vp.setAttribute('aria-pressed', user); $('.t', vp).textContent = user ? 'Play film' : 'Pause film'; });
   new IntersectionObserver(e => { if (user || !hv.currentSrc) return; e[0].isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv); }

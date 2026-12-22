@@ -64,7 +64,7 @@ a:hover{text-decoration-thickness:2px}
 .hd{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .35s,box-shadow .35s}
 .hd .w{display:flex;align-items:center;gap:26px;height:84px;transition:height .35s var(--ease)}
 .hd.on,.hd.open,.nohero .hd{background:rgba(7,21,37,.94);box-shadow:0 1px 0 rgba(135,150,168,.25)}
-@supports (backdrop-filter:blur(8px)){.hd.on:not(.open){background:rgba(7,21,37,.84);backdrop-filter:blur(14px)}}
+@supports (backdrop-filter:blur(8px)){.hd.on:not(.open){background:rgba(7,21,37,.92);backdrop-filter:blur(14px)}}
 .hd.on .w{height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto;font:700 1.12rem/1.05 var(--head);letter-spacing:-.02em}
 .brand img{width:34px;height:35px}.brand small{display:block;font:500 .72rem/1.3 var(--body);letter-spacing:.01em;color:#c3d0dd}
@@ -99,7 +99,7 @@ a:hover{text-decoration-thickness:2px}
 .hero{color:#fff;position:relative;min-height:min(92vh,980px);min-height:min(92svh,980px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--navy);isolation:isolate}
 .hero .bg,.hero .bg img,.hero .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .bg{z-index:-1}.hero .bg video{opacity:0;transition:opacity 1.1s}.hero .bg video.on{opacity:1}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,37,.86) 0,rgba(7,21,37,.62) 34%,rgba(7,21,37,.06) 66%),linear-gradient(0deg,rgba(7,21,37,.9) 0,rgba(7,21,37,0) 46%),linear-gradient(180deg,rgba(7,21,37,.6),rgba(7,21,37,0) 22%)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,37,.9) 0,rgba(7,21,37,.76) 38%,rgba(7,21,37,.42) 58%,rgba(7,21,37,0) 78%),linear-gradient(0deg,rgba(7,21,37,.9) 0,rgba(7,21,37,0) 46%),linear-gradient(180deg,rgba(7,21,37,.6),rgba(7,21,37,0) 22%)}
 .hero .w{padding-top:140px;padding-bottom:clamp(30px,4.6vw,60px)}
 .hero h1{font-size:clamp(2.35rem,1.2rem + 4.1vw,4.7rem);color:#fff}.hero h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .hero .label{margin-bottom:22px;color:#cfe0ef;font-size:.78rem}

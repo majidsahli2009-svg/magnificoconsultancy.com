@@ -8,16 +8,16 @@ mb.addEventListener('click', () => menu(!hd.classList.contains('open')));
 $('.nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const l = b.parentNode, o = l.classList.toggle('o'); b.setAttribute('aria-expanded', o); shut(l); } else if (e.target.closest('a')) { menu(false); } });
 d.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const l = $('.nav li.o'); if (l) { shut(); $('button', l).focus(); } else if (hd.classList.contains('open')) { menu(false); mb.focus(); } });
 d.addEventListener('click', e => { if (!e.target.closest('.nav li')) shut(); }); hd.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.nav li.o')) shut(); });
-matchMedia('(min-width:1181px)').addEventListener('change', () => menu(false));
+matchMedia('(min-width:1025px)').addEventListener('change', () => menu(false));
 /* reveals */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 }); $$('.rv,.wipe,.io').forEach(e => io.observe(e));
-/* industries */
-$$('.ind').forEach(b => { const a = $$('a', b), o = x => a.forEach(y => y.classList.toggle('o', y === x)); a.forEach(x => { x.addEventListener('pointerenter', () => o(x)); x.addEventListener('focus', () => o(x)); }); });
+/* a table that scrolls sideways can be reached with the keyboard */
+const tb = () => $$('.tb').forEach(t => { t.scrollWidth > t.clientWidth + 1 ? (t.tabIndex = 0) : t.removeAttribute('tabindex'); }); tb(); addEventListener('resize', tb);
 /* hero film: only after the page is ready, on wide screens, without data saver or reduced motion */
 const hv = $('#hv'), vp = $('#vp'), net = navigator.connection || {};
 if (hv && hv.dataset.src && !still && !net.saveData && !/2g|3g/.test(net.effectiveType || '') && innerWidth > 760) { const go = () => { const b = hv.dataset.src; hv.innerHTML = `<source src="${b}.webm" type="video/webm"><source src="${b}.mp4" type="video/mp4">`; hv.load(); hv.addEventListener('playing', () => { hv.classList.add('on'); vp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
   if (d.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
-  let user = false; vp.addEventListener('click', () => { user = !hv.paused; user ? hv.pause() : hv.play(); vp.setAttribute('aria-pressed', user); $('.t', vp).textContent = user ? 'Play film' : 'Pause film'; });
+  let user = false; vp.addEventListener('click', () => { user = !hv.paused; user ? hv.pause() : hv.play(); vp.classList.toggle('off', user); vp.setAttribute('aria-label', user ? 'Play background film' : 'Pause background film'); });
   new IntersectionObserver(e => { if (user || !hv.currentSrc) return; e[0].isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv); }
 /* article filter */
 const fl = $('.filt'); if (fl) fl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', fl).forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.arts li').forEach(l => l.hidden = b.dataset.t && l.dataset.t !== b.dataset.t); });

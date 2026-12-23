@@ -75,7 +75,7 @@ To go back: `git revert -m 1 HEAD` on `main`, then push.
 ---
 
 # Version 3.1
-23 December 2026. Branch `claude/magnifico-3-1`. Waits for the owner's approval.
+23 December 2026. Published to `main` on 23 December 2026 with the owner's approval.
 
 **Finding:** the latest text review read a stored copy of the home page and the Technology page from 22 December, and the new version of other pages. The quoted lines ("The dashboard needs JavaScript", "Uncertainty isn't", seven industry cards) are not in the live files. All 41 pages have the same header and footer; `src/check.mjs` now tests this.
 

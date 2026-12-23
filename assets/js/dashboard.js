@@ -1,5 +1,6 @@
 /* Demonstration dashboard. A small critical path engine on invented data. */
-(() => { const D = document.getElementById('dash'); if (!D) return; const q = s => D.querySelector(s), T = 54;
+(() => { const D = document.getElementById('dash'); if (!D) return; try { start(D); D.classList.add('ready'); } catch (e) { D.classList.add('fail'); console.warn('Dashboard shows its fixed view:', e); }
+function start(D) { const q = s => D.querySelector(s), T = 54;
 // id, name, package, duration, predecessors, crew, late start (weeks), extra duration (weeks), cost factor
 const A = [['a', 'Shop drawings', 'Engineering', 8, '', 12, 0, 1, 1.02], ['b', 'Approvals', 'Engineering', 3, 'a', 4, 0, 0, 1], ['c', 'Steel and tubular order', 'Procurement', 7, 'b', 5, 0, 3, 1], ['d', 'Equipment order', 'Procurement', 14, 'b', 6, 0, 1, 1.03], ['e', 'Cutting and fit-up', 'Fabrication', 7, 'c', 38, 0, 0, 1.05], ['f', 'Welding and NDT', 'Fabrication', 8, 'e-4', 46, 0, 1, 1.12], ['g', 'Blasting and painting', 'Fabrication', 4, 'f-1', 22, 0, 1, 1.08], ['h', 'Foundations', 'Installation', 9, 'b+4', 24, 1, 0, .98], ['i', 'Steel erection', 'Installation', 5, 'g,h', 34, 0, 0, 1.04], ['j', 'Equipment and piping', 'Installation', 7, 'd,i-2', 40, 0, 0, 1.03], ['k', 'Testing and handover', 'Installation', 4, 'j', 18, 0, 0, 1]]
   .map(r => ({ id: r[0], n: r[1], p: r[2], d: r[3], pr: r[4] ? r[4].split(',').map(x => { const m = x.match(/^(\w)([+-]\d+)?$/); return [m[1], +(m[2] || 0)]; }) : [], w: r[5], ls: r[6], xd: r[7], cf: r[8] }));
@@ -36,4 +37,4 @@ const play = (a, b, ms) => { stop(); q('.bot').setAttribute('aria-live', 'off');
 pl.addEventListener('click', () => { used = true; tm ? stop() : play(t >= 50 ? 2 : t, 50, 260); });
 dd.addEventListener('input', e => { used = true; stop(); t = +e.target.value; draw(); }); draw();
 /* once, when it first comes into view: run from week 8 to week 24, so the delay is seen to appear */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__static) { const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); if (!used) play(8, 24, 130); }, { threshold: .35 }); o.observe(q('.kp')); } window.__dash = { run, B, FULL }; })();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__static) { const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); if (!used) play(8, 24, 130); }, { threshold: .35 }); o.observe(q('.kp')); } window.__dash = { run, B, FULL }; } })();

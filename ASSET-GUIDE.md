@@ -10,6 +10,11 @@ All pictures and films on this site were made for Magnifico. Nothing is stock an
 
 The frames are rendered at 1280 × 720 and enlarged to 1920 × 1080. Platform, fabrication hall, bridge, digital model, then the platform again, so the loop has no visible cut.
 
+## Technical drawings
+The four capability drawings (Gantt, S-curve, delay event, data flow) and the line figure that settles into order are SVG code in `src/build.mjs` (`DRAW`, `tangle`). They weigh a few kilobytes and stay sharp at every size.
+
+Colour rule: **orange `#FF8A3D` always means critical path or delay**, never decoration. Blue is work, cyan is actual progress, slate is the baseline.
+
 ## Pictures
 Each picture exists as `NAME-640`, `-1100`, `-1600` and `-2400` in AVIF and WebP, one JPG at 1100, and `og-NAME.jpg` (1200 × 630) for shared links. All are 16:9.
 

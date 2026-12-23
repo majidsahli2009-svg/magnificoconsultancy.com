@@ -6,7 +6,7 @@ export default {
   linkedin: 'https://www.linkedin.com/company/112817288/',   // the page's own number, so it cannot point to a different "Magnifico"
   instagram: 'https://www.instagram.com/magnifico_consultancy/',
   form: 'https://formspree.io/f/xnjlakew',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   // Leave empty until the accounts exist. See README, "Search and visitor numbers".
   goatcounter: '', ga4: '', searchConsole: '',
 };

@@ -1,76 +1,73 @@
-# Implementation report, Magnifico 2.0
-22 December 2026. Branch `claude/magnifico-2-0`. Published to `main` on 22 December 2026.
+# Implementation report, Magnifico 3.0
+23 December 2026. Branch `claude/magnifico-3-0`. **Not published.** It needs the owner's approval first.
 
-## What was improved
-- New positioning: "Engineering intelligence. Project certainty."
-- New design system: colours, three typefaces, spacing, buttons, tables and forms in one style sheet
-- Home page in 13 sections, with a working demonstration dashboard
-- 7 services, 7 industries, about, experience, technology, insights, contact and legal pages
-- Company experience and the founder's earlier experience are clearly separated
-- 11 original 3D pictures in place of one city picture
-- 614 KB of 3D code removed from the home page
-- All pages come from one generator, so the menu and footer are written once
+## What changed
+- **Menu:** 7 links and about 30 sub-links became 5 links, one button and one short list. The logo is Home. Calculators, templates and videos moved to "Resources" in the footer.
+- **Home page:** 13 sections became 7, plus one line of transition. 329 words in place of 884, dashboard not counted. Desktop height 12,221 to about 7,270 pixels, phone 16,657 to about 8,590.
+- **Dashboard:** second section after the hero. New: play button, one-sentence verdict, milestone forecast, a run from week 8 to 24 when it comes into view. The charts are now in the page before any script runs, so "The dashboard needs JavaScript" is gone.
+- **Capabilities:** four equal cards with technical drawings.
+- **Industries:** four groups. All seven industry pages stay.
+- **Experience:** five cards with the same five fields, clearly marked as the founder's work before Magnifico.
+- **About:** one opening, leadership, approach, quality and governance. Vision, mission, philosophy and values removed.
+- **Service pages:** one order for all: headline, problem, what we provide, what you receive, example, steps, industries, questions, contact.
+- **Industry pages:** each has its own list of deliverables.
+- **Signature:** tangled lines that settle into order, with the critical path in orange. Orange is used only for critical work and delay.
+- **Disclaimers:** one footer line and small asterisks.
 
-## Pages
-41 pages. All old addresses still work. `guides.html` now sends visitors to `insights.html`.
+## Files changed
+`src/build.mjs`, `src/dashboard.html`, `src/content/services.mjs`, `src/content/industries.mjs`, `src/config.mjs`, `src/check.mjs`, `assets/css/site.css`, `assets/js/site.js`, `assets/js/dashboard.js`, the documents and all generated pages. New: `src/prerender.mjs`, `src/dashboard-static.html`. No address changed, so no redirect is needed. `CNAME`, `robots.txt`, DNS, the form address and downloads are untouched.
 
-| Group | Files |
-|---|---|
-| Main | `index`, `about`, `services`, `industries`, `experience`, `technology`, `insights`, `contact` |
-| Services | `primavera-p6-planning-abu-dhabi`, `project-controls-consultancy-uae`, `construction-management-support-uae`, `delay-analysis-eot-claims-uae`, `tender-programme-preparation-uae`, `digital-project-intelligence`, `power-bi-project-controls-dashboards` |
-| Industries | `industry-` oil-gas, energy, infrastructure, buildings, fabrication, mep, fit-out |
-| Insights and tools | 4 guides, 7 articles, `videos`, `tools`, `eot-readiness-check`, `free-planning-templates-uae` |
-| Other | `privacy`, `terms`, `thank-you`, `404` |
-
-## Files
-- **New:** `src/`, `assets/`, `README.md`, `AUDIT.md`, `ASSET-GUIDE.md`, `VIDEO-PROMPTS.md`, this report, `_config.yml`, `.gitignore`
-- **Moved:** the 12 story videos (two more added), to `assets/video/stories/`
-- **Removed from the branch:** `city.js`, `three.min.js`, `styles.css`, old `site.js`, `city.jpg`, `film.jpg`, `film.mp4`. They stay in branch `backup-before-2.0`
-- **Not touched:** `CNAME`, `robots.txt`, form address, analytics (there was none), documents for download
-
-## Packages
-None for the website. Playwright is used for tests, Blender and Pillow only to make new pictures.
-
-## Main film
-`assets/video/hero-engineering`: 12 seconds, 1920 × 1080, 24 frames a second, no sound. MP4 6.2 MB, WebM 4.7 MB. Rendered at 1280 × 720 and enlarged. Platform, fabrication hall, bridge, digital model, then the platform again. It is not loaded on phones, with data saver or with reduced motion.
-
-## Tests
-Last full run: 41 pages at 1440, 1280, 1024, 768, 390 and 360 pixels.
-
+## Test results
 | Test | Result |
 |---|---|
-| Page errors, missing files, sideways scroll | Pass |
-| 139 links inside the site | Pass |
-| Title, description, canonical, one main heading, sharing picture | Pass |
-| Enquiry form: empty, wrong and correct entries | Pass, with a **simulated** answer from the form service |
-| Menus by mouse and keyboard, focus always visible | Pass |
-| Dashboard numbers agree with the text on the page | Pass |
-| Film plays and can be paused; still picture with reduced motion | Pass |
+| 41 pages at 1440, 1280, 1024, 768, 430, 390 and 360 pixels: errors, missing files, sideways scroll | Pass |
+| Links, titles, descriptions, canonical, headings, structured data | Pass |
+| Form: empty, wrong, correct, offline | Pass, with a **simulated** answer from Formspree |
+| Dashboard: numbers, filter, play, pause, and content without scripts | Pass |
+| Film: plays, pauses, not loaded with reduced motion | Pass |
+| axe-core accessibility scan, 41 pages at 1440 and 390 pixels | 0 violations |
+| Lighthouse home page, phone | 100 performance, 100 accessibility, 100 best practices, 100 SEO |
+| Lighthouse, 5 pages, phone and desktop (before the last header fix) | Performance 96 to 100, SEO 100 |
+| LCP / CLS | 0.2 to 1.4 s / 0 |
+| Slowest interaction, home page, processor slowed 4 times | 112 ms |
 
-**Not tested:** a real enquiry through Formspree, Safari and Firefox, real phones, a screen reader, and Lighthouse scores on the live server. WCAG 2.2 AA was the target; no outside audit was done.
+Lighthouse and interaction times are from a local test server, not from the live site.
 
-## Known limits
-- The reference websites (Jacobs, AECOM, Accenture, McKinsey, Arup) could not be opened from the build machine
-- Files cannot be attached to the enquiry form. The page asks visitors to send them by email or WhatsApp
-- The site has no visitor counter until an account code is added
-- The pictures are computer-generated and the footer says so
+**Not tested:** a real enquiry, Safari, Firefox and Edge, real phones, a screen reader, Core Web Vitals of real visitors.
 
-## Decisions for the owner
-1. Send one real enquiry after publishing and confirm that it arrives.
-2. Check that info@magnificoconsultancy.com receives mail. The site shows this address.
-3. Decide whether the founder's name and photograph appear on the About page. They do not today.
-4. Give the GoatCounter code if visitor numbers are wanted.
-5. Confirm the experience page: every line comes from the CV, without employer or client names.
-6. Ask a lawyer to read the privacy page and the terms.
+## Scores
+Design scores are the builder's own opinion. An independent review should confirm them.
 
-## Publish
+| Area | Score | Evidence |
+|---|---|---|
+| Brand identity | 9 | One signature and one colour rule on every page |
+| Typography | 9 | Three typefaces, sizes inside the brief's ranges |
+| Layout and alignment | 9 | One width (1,248 px), one grid, seven widths checked |
+| Colour | 9 | Brief's palette; contrast scan passes |
+| Imagery | 8 | Consistent, but computer-generated. Real photographs would be stronger |
+| Video | 8 | Four scenes, 12 s, light. Computer-generated |
+| Animation | 9 | Short, purposeful, off with reduced motion |
+| Home content, conciseness | 9 | 63% fewer words |
+| Services | 9 | Outcome, scope and deliverables on every page |
+| Industries | 9 | Own challenge, drivers and deliverables on every page |
+| Experience | 8 | Honest and clear. No published client project yet |
+| Technology | 9 | Working critical path calculation |
+| Navigation | 9 | 5 links |
+| Mobile | 9 | Checked in a browser at 430, 390 and 360 px, not on real phones |
+| Accessibility | 9 | 0 violations; no screen reader test |
+| SEO | 9 | Lighthouse 100; ranking not measured |
+| Performance | 9 | Targets met locally; live data missing |
+| Conversion | NOT TESTED | Needs real visitors and one real enquiry |
+| Security | 9 | No packages, no secrets, form fields checked. No outside audit |
+| Consistency | 9 | All pages come from one generator |
+
+## Missing, only the owner can supply
+1. Portrait of the founder. 2. A real project with the client's written permission. 3. Real P6 or Power BI screens without client data. 4. One real enquiry, to confirm that mail arrives at info@magnificoconsultancy.com.
+
+## Publish, after approval
 ```bash
 git checkout main
-git merge --no-ff -m "Publish Magnifico 2.0" claude/magnifico-2-0
+git merge --no-ff -m "Publish Magnifico 3.0" claude/magnifico-3-0
 git push origin main
 ```
-To go back, if the merge is still the last commit on `main`:
-```bash
-git checkout main && git revert -m 1 HEAD && git push origin main
-```
-The old version is also kept in branch `backup-before-2.0`.
+To go back: `git revert -m 1 HEAD` on `main`, then push.

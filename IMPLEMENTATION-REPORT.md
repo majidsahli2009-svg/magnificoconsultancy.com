@@ -93,3 +93,8 @@ To go back: `git revert -m 1 HEAD` on `main`, then push.
 **Tests:** 41 pages at 7 widths, all passed. axe-core on 82 page views: 0 violations. Lighthouse home page: phone 97/100/100/100, desktop 100/100/100/100. LCP 1.5 s and 0.4 s, CLS 0, slowest interaction 112 ms with a processor slowed 4 times. All on a local test server.
 
 **Still open, owner only:** one real enquiry, a founder photograph, a real project with written permission.
+
+# Version 3.2
+23 December 2026. Branch `claude/magnifico-3-2`.
+- The dashboard's loading and error messages were hidden in the page code, so text crawlers read them as if the dashboard had failed. They are now written by the style sheet only when needed.
+- Progress figures show one decimal, so planned, actual and variance agree. A new test checks variance and SPI for every week from 2 to 50.

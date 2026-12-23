@@ -71,3 +71,25 @@ git merge --no-ff -m "Publish Magnifico 3.0" claude/magnifico-3-0
 git push origin main
 ```
 To go back: `git revert -m 1 HEAD` on `main`, then push.
+
+---
+
+# Version 3.1
+23 December 2026. Branch `claude/magnifico-3-1`. Waits for the owner's approval.
+
+**Finding:** the latest text review read a stored copy of the home page and the Technology page from 22 December, and the new version of other pages. The quoted lines ("The dashboard needs JavaScript", "Uncertainty isn't", seven industry cards) are not in the live files. All 41 pages have the same header and footer; `src/check.mjs` now tests this.
+
+**Changed**
+- Missing spaces in the page code between headline lines and in the footer, so text readers and search engines read separate sentences
+- Hero: line with service and city; buttons "Discuss a project" and "Try the live demo"
+- One line for each sector, line drawings for the five project environments, three articles on the home page
+- Bracket that shows which steps repeat in every reporting period
+- Dashboard: loading message, error message with the fixed week 24 view, and tests for both the error state and a browser without scripts
+- Contact form: "Project type" removed, "Independent schedule review" added
+- Content security rule: no plug-ins, forms can be sent only to this site and Formspree
+
+**Not taken over:** orange buttons (orange means critical path or delay), new typefaces (the two reviews disagree; Manrope stays), a top menu with 7 or 8 links (5 links and one button; the logo is Home).
+
+**Tests:** 41 pages at 7 widths, all passed. axe-core on 82 page views: 0 violations. Lighthouse home page: phone 97/100/100/100, desktop 100/100/100/100. LCP 1.5 s and 0.4 s, CLS 0, slowest interaction 112 ms with a processor slowed 4 times. All on a local test server.
+
+**Still open, owner only:** one real enquiry, a founder photograph, a real project with written permission.

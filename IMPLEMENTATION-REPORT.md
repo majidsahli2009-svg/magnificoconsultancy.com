@@ -1,5 +1,5 @@
 # Implementation report, Magnifico 3.0
-23 December 2026. Branch `claude/magnifico-3-0`. **Not published.** It needs the owner's approval first.
+23 December 2026. Branch `claude/magnifico-3-0`. Published to `main` on 23 December 2026 with the owner's approval.
 
 ## What changed
 - **Menu:** 7 links and about 30 sub-links became 5 links, one button and one short list. The logo is Home. Calculators, templates and videos moved to "Resources" in the footer.

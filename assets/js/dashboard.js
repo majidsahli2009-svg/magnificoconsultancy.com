@@ -37,4 +37,4 @@ const play = (a, b, ms) => { stop(); q('.bot').setAttribute('aria-live', 'off');
 pl.addEventListener('click', () => { used = true; tm ? stop() : play(t >= 50 ? 2 : t, 50, 260); });
 dd.addEventListener('input', e => { used = true; stop(); t = +e.target.value; draw(); }); draw();
 /* once, when it first comes into view: run from week 8 to week 24, so the delay is seen to appear */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__static) { const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); if (!used) play(8, 24, 130); }, { threshold: .35 }); o.observe(q('.kp')); } window.__dash = { run, B, FULL }; } })();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__static) { const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); if (!used) play(8, 24, 130); }, { threshold: .35 }); o.observe(q('.kp')); } window.__dash = { run, B, FULL, A }; } })();

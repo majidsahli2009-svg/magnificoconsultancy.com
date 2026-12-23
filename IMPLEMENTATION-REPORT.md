@@ -98,3 +98,10 @@ To go back: `git revert -m 1 HEAD` on `main`, then push.
 23 December 2026. Branch `claude/magnifico-3-2`.
 - The dashboard's loading and error messages were hidden in the page code, so text crawlers read them as if the dashboard had failed. They are now written by the style sheet only when needed.
 - Progress figures show one decimal, so planned, actual and variance agree. A new test checks variance and SPI for every week from 2 to 50.
+
+# Version 3.3
+23 December 2026. Branch `claude/magnifico-3-3`.
+- "Why Magnifico" on the About page, six points, and the heading "We exist to make project decisions easier" is back
+- Two new sample documents, calculated from the demonstration programme: a monthly progress report and a schedule health check. Linked from Services, Experience and the dashboard
+- Enquiry form: "Country" is now "Project location", "Project type" is back as an optional field; privacy text updated
+- Not taken over: the line about ISO certification (the reviews disagree) and a photograph or biography, which the owner has to supply

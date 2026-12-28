@@ -105,3 +105,6 @@ To go back: `git revert -m 1 HEAD` on `main`, then push.
 - Two new sample documents, calculated from the demonstration programme: a monthly progress report and a schedule health check. Linked from Services, Experience and the dashboard
 - Enquiry form: "Country" is now "Project location", "Project type" is back as an optional field; privacy text updated
 - Not taken over: the line about ISO certification (the reviews disagree) and a photograph or biography, which the owner has to supply
+
+# Version 3.4
+28 December 2026. Branch `claude/magnifico-3-4`. At the owner's request the site speaks as a company: names, degrees, certificates and job titles of the founder are removed from all pages and from the sample delay report. Company facts take their place. Nothing about size, staff, offices or client projects was invented, and the pages still say that the experience shown was gained by the leadership before Magnifico.
